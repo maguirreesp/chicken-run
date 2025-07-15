@@ -13,7 +13,7 @@
 var Colors = {
 	cherry: 0xe35d6a,
 	blue: 0x1560bd,
-	white: 0xd8d0d1,
+	white: 0xFFFFFF,
 	black: 0x000000,
 	brown: 0x59332e,
 	peach: 0xffdab9,
@@ -23,6 +23,9 @@ var Colors = {
 	sand: 0xc2b280,
 	brownDark: 0x23190f,
 	green: 0x669900,
+	brownEgg: 0xfce8c9,
+	grass: 0x88cc88,
+	red: 0xDC143C,
 };
 
 var deg2Rad = Math.PI / 180;
@@ -100,13 +103,13 @@ function World() {
 		character = new Character();
 		scene.add(character.element);
 
-		var ground = createBox(3000, 20, 120000, Colors.sand, 0, -400, -60000);
+		var ground = createBox(3000, 20, 120000, Colors.grass, 0, -400, -60000);
 		scene.add(ground);
 
 		objects = [];
 		treePresenceProb = 0.2;
 		maxTreeSize = 0.5;
-		for (var i = 10; i < 40; i++) {
+		for (var i = 1; i < 8; i++) {
 			createRowOfTrees(i * -3000, treePresenceProb, 0.5, maxTreeSize);
 		}
 
@@ -180,7 +183,7 @@ function World() {
 		loop();
 
 	}
-	
+	console.log("🌍 Objetos en la escena:", scene.children);
 	/**
 	  * The main animation loop.
 	  */
@@ -230,7 +233,7 @@ function World() {
 				} else if (difficulty >= 8 * levelLength && difficulty < 9 * levelLength) {
 					fogDistance -= (5000 / levelLength);
 				}
-				createRowOfTrees(-120000, treePresenceProb, 0.5, maxTreeSize);
+				createRowOfTrees(-30000, treePresenceProb, 0.5, maxTreeSize);
 				scene.fog.far = fogDistance;
 			}
 
@@ -344,7 +347,7 @@ function World() {
 			var randomNumber = Math.random();
 			if (randomNumber < probability) {
 				var scale = minScale + (maxScale - minScale) * Math.random();
-				var tree = new Tree(lane * 800, -400, position, scale);
+				var tree = new Tree(lane * 800, 60, position, scale);
 				objects.push(tree);
 				scene.add(tree.mesh);
 			}
@@ -390,10 +393,10 @@ function Character() {
 	var self = this;
 
 	// Character defaults that don't change throughout the game.
-	this.skinColor = Colors.brown;
-	this.hairColor = Colors.black;
-	this.shirtColor = Colors.yellow;
-	this.shortsColor = Colors.olive;
+	this.skinColor = Colors.white;
+	this.hairColor = Colors.red;
+	this.shirtColor = Colors.white;
+	this.shortsColor = Colors.sand;
 	this.jumpDuration = 0.6;
 	this.jumpHeight = 2000;
 
@@ -627,45 +630,81 @@ function Character() {
 }
 
 /**
-  * A collidable tree in the game positioned at X, Y, Z in the scene and with
-  * scale S.
+  *Aquí va la función que permitirá crear el huevo.
   */
 function Tree(x, y, z, s) { //Función EGG.
-
+console.log("🌱 Se creó un huevo en:", x, y, z, "con escala:", s);
 	// Explicit binding.
 	var self = this;
 
-	// The object portrayed in the scene.
+	// Este será el mesh 3D para el huevo. (Contenedor vacío)
 	this.mesh = new THREE.Object3D(); //Clase objeto 3D, base para un objeto.
-    var top = createCylinder(1, 300, 300, 4, Colors.green, 0, 1000, 0); //1 de empinado.
-    var mid = createCylinder(1, 400, 400, 4, Colors.green, 0, 800, 0);
-    var bottom = createCylinder(1, 500, 500, 4, Colors.green, 0, 500, 0); //Fondo del árbol
-    var trunk = createCylinder(100, 100, 250, 32, Colors.brownDark, 0, 125, 0); //Tronco o cilindro normal.
-    this.mesh.add(top); //Aquí se añade la mesh con las variables que se crearon anteriormente.
-    this.mesh.add(mid); 
-    this.mesh.add(bottom);
-    this.mesh.add(trunk);
-    this.mesh.position.set(x, y, z);
-	this.mesh.scale.set(s, s, s);
-	this.scale = s;
+    var eggMaterial = new THREE.MeshPhongMaterial ({ 
+		color: Colors.sand,
+		shininess: 30,
+		flatShading: true
+	}); //Material del huevo y su color.
+
+    var egg = waveCreateEgg(800, 600, eggMaterial); //Forma del huevo, con tamaño personalizado.
+	
+	egg.position.y = 60; //Esto es para levantar al huevo sobre el eje y.
+	// Se activan las sombras del huevo.
+	egg.castShadow = true;
+	egg.receiveShadow = true;
+
+    this.mesh.add(egg); //Aquí se añade la mesh con las variables que se crearon anteriormente.
+    this.mesh.position.set(x, y, z); 
+  
+    this.mesh.scale.set(s, s, s); //Escala del huevo. (s = escala general)
+	this.scale = s; //Guarda la escala.
 
 	/**
-	 * A method that detects whether this tree is colliding with the character,
-	 * which is modelled as a box bounded by the given coordinate space.
+	Esta función detecta la colisión del huevo y una caja.
 	 */
     this.collides = function(minX, maxX, minY, maxY, minZ, maxZ) {
-    	var treeMinX = self.mesh.position.x - this.scale * 250;
-    	var treeMaxX = self.mesh.position.x + this.scale * 250;
-    	var treeMinY = self.mesh.position.y;
-    	var treeMaxY = self.mesh.position.y + this.scale * 1150;
-    	var treeMinZ = self.mesh.position.z - this.scale * 250;
-    	var treeMaxZ = self.mesh.position.z + this.scale * 250;
-    	return treeMinX <= maxX && treeMaxX >= minX
-    		&& treeMinY <= maxY && treeMaxY >= minY
-    		&& treeMinZ <= maxZ && treeMaxZ >= minZ;
+    	var eggMinX = self.mesh.position.x - this.scale * 250;
+    	var eggMaxX = self.mesh.position.x + this.scale * 250;
+    	var eggMinY = self.mesh.position.y;
+    	var eggMaxY = self.mesh.position.y + this.scale * 1150;
+    	var eggMinZ = self.mesh.position.z - this.scale * 250;
+    	var eggMaxZ = self.mesh.position.z + this.scale * 250;
+    	return eggMinX <= maxX && eggMaxX >= minX
+    		&& eggMinY <= maxY && eggMaxY >= minY
+    		&& eggMinZ <= maxZ && eggMaxZ >= minZ;
     }
 
 }
+
+function waveCreateEgg(w, h, material) {
+    // Se crea un arreglo vacío donde vamos a guardar los puntos 2D que van a definir la silueta lateral del huevo.
+    const arr = [];
+
+    // girth (grosor): altura total del huevo.
+    const girth = h;
+
+    // apex (punta): controla qué tan puntiaguda o redondeada es la parte de arriba.
+    // Es un porcentaje de la altura (girth).
+    const apex = girth * 0.111111111;
+
+    // Este bucle recorre un semicírculo (180° = π radianes).
+    // Crea puntos desde la base hasta la parte superior del huevo.
+    for (let rad = 0; rad <= Math.PI; rad += 0.1047) {
+        // Calculamos coordenadas x e y para cada punto de la silueta.
+        const x = (apex * Math.cos(rad) + girth) * Math.sin(rad);// x define el grosor (forma curva del huevo).
+
+        // y define la altura en ese punto. El valor negativo voltea el huevo para que esté parado.
+        const y = -Math.cos(rad) * w;
+
+        // Creamos un punto 2D con esas coordenadas y lo agregamos al arreglo.
+        arr.push(new THREE.Vector2(x, y));
+    }
+
+    // Usamos esos puntos para crear una geometría con forma de huevo.
+    // LatheGeometry gira el perfil 2D alrededor del eje Y para hacer una figura 3D.
+    return new THREE.Mesh(new THREE.LatheGeometry(arr, 24), material); // 24 = resolución (más segmentos = más suave)
+}
+
+// Para un huevo más alto, w= 15, más gordo h=16, más liso arr= 48
 
 /** 
  *

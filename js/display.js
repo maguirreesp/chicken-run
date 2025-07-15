@@ -1,7 +1,7 @@
 
 /**
  *
- * BOXY RUN
+ * Chicken Run
  * ----
  * Character demonstration, created with love by Walvin An
  *
@@ -16,12 +16,14 @@
 var Colors = {
 	cherry: 0xe35d6a,
 	blue: 0x1560bd,
-	white: 0xd8d0d1,
 	black: 0x000000,
 	brown: 0x59332e,
 	peach: 0xffdab9,
 	yellow: 0xffff00,
 	olive: 0x556b2f,
+	red: 0xB22222,
+	white: 0xFFFFFF,
+	sand:0xc2b280
 };
 
 var deg2Rad = Math.PI / 180;
@@ -83,6 +85,7 @@ function createGroup(x, y, z) {
  * @return {THREE.Mesh} A box with the specified properties.
  *
  */
+
 function createBox(dx, dy, dz, color, x, y, z, notFlatShading) {
     var geom = new THREE.BoxGeometry(dx, dy, dz);
     var mat = new THREE.MeshPhongMaterial({
@@ -105,10 +108,10 @@ function Character() {
 	var self = this;
 
 	// Character defaults.
-	this.skinColor = Colors.brown;
-	this.hairColor = Colors.black;
-	this.shirtColor = Colors.yellow;
-	this.shortsColor = Colors.olive;
+	this.skinColor = Colors.white;
+	this.hairColor = Colors.red;
+	this.shirtColor = Colors.white;
+	this.shortsColor = Colors.sand;
 	this.stepFreq = 2;
 
 	// Initialize the character.
@@ -141,7 +144,7 @@ function Character() {
 		self.head.add(self.face);
 		self.head.add(self.hair);
 
-		self.torso = createBox(150, 190, 40, self.shirtColor, 0, 100, 0);
+		self.torso = createBox(150, 190, 40, self.shirtColor, 0, 0, 0);
 
 		self.leftLowerArm = createLimb(20, 120, 30, self.skinColor, 0, -170, 0);
 		self.leftArm = createLimb(30, 140, 40, self.skinColor, -100, 190, -10);
@@ -151,13 +154,9 @@ function Character() {
 		self.rightArm = createLimb(30, 140, 40, self.skinColor, 100, 190, -10);
 		self.rightArm.add(self.rightLowerArm);
 
-		self.leftLowerLeg = createLimb(40, 200, 40, self.skinColor, 0, -200, 0);
 		self.leftLeg = createLimb(50, 170, 50, self.shortsColor, -50, -10, 30);
-		self.leftLeg.add(self.leftLowerLeg);
-
-		self.rightLowerLeg = createLimb(40, 200, 40, self.skinColor, 0, -200, 0);
 		self.rightLeg = createLimb(50, 170, 50, self.shortsColor, 50, -10, 30);
-		self.rightLeg.add(self.rightLowerLeg);
+		
 
 		self.element = createGroup(0, 0, -300);
 		self.element.add(self.head);
