@@ -253,6 +253,7 @@ function World() {
 
 			// Check for collisions between the character and objects.
 			if (collisionsDetected()) {
+				eggExplode = true;
 				gameOver = true;
 				audioElement.pause();
 				paused = true;
@@ -613,7 +614,9 @@ function Character() {
 	}
 
 }
-
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 /**
   *Aquí va la función que permitirá crear el huevo.
   */
@@ -624,12 +627,16 @@ console.log("🌱 Se creó un huevo en:", x, y, z, "con escala:", s);
 
 	// Este será el mesh 3D para el huevo. (Contenedor vacío)
 	this.mesh = new THREE.Object3D(); //Clase objeto 3D, base para un objeto.
+  var color = function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+var color = randInt(0, 0xffffff);
   var eggMaterial = new THREE.MeshPhongMaterial ({
-		color: Colors.sand,
+		color: color,
 		shininess: 30,
 		flatShading: true
 	});
-
+	
   var egg = waveCreateEgg(800, 600, eggMaterial); //Forma del huevo, con tamaño personalizado.
 
 	egg.position.y = 60; //Esto es para levantar al huevo sobre el eje y.
@@ -821,7 +828,7 @@ function drawPose(pose) {
 
 
 async function start() {
- 	const URL = "https://teachablemachine.withgoogle.com/models/6WtQ-J_D9/";
+ 	const URL = "https://teachablemachine.withgoogle.com/models/AqBpnlbyh/";
 
 	const modelURL = URL + "model.json";
 	const metadataURL = URL + "metadata.json";
