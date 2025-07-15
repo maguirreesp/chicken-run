@@ -3,7 +3,6 @@
  *
  * Chicken Run
  * ----
- * Character demonstration, created with love by Walvin An
  *
  * Boilerplate for character, scene, camera, renderer, lights taken from
  * https://codepen.io/dalhundal/pen/pJdLjL
@@ -35,7 +34,7 @@ window.addEventListener('load', function(){
 
 /**
  * Utility function for generating current values of sinusoidally
- * varying variables. All sinusoids of equal frequency are globally 
+ * varying variables. All sinusoids of equal frequency are globally
  * synced, so the phase argument fully specifies the relative phase.
  *
  * @param {number} FREQUENCY The number of oscillations per second.
@@ -89,7 +88,7 @@ function createGroup(x, y, z) {
 function createBox(dx, dy, dz, color, x, y, z, notFlatShading) {
     var geom = new THREE.BoxGeometry(dx, dy, dz);
     var mat = new THREE.MeshPhongMaterial({
-		color:color, 
+		color:color,
     	flatShading: notFlatShading != true
     });
     var box = new THREE.Mesh(geom, mat);
@@ -118,7 +117,7 @@ function Character() {
 	init();
 
 	/**
-	  * Builds the character in depth-first order. The parts of are 
+	  * Builds the character in depth-first order. The parts of are
   	  * modelled by the following object hierarchy:
 	  *
 	  * - character (this.element)
@@ -134,7 +133,7 @@ function Character() {
 	  *       - rightLowerLeg
 	  *    - rightLeg
 	  *       - rightLowerLeg
-	  * 
+	  *
 	  */
 	function init() {
 
@@ -156,7 +155,7 @@ function Character() {
 
 		self.leftLeg = createLimb(50, 170, 50, self.shortsColor, -50, -10, 30);
 		self.rightLeg = createLimb(50, 170, 50, self.shortsColor, 50, -10, 30);
-		
+
 
 		self.element = createGroup(0, 0, -300);
 		self.element.add(self.head);
@@ -189,7 +188,7 @@ function Character() {
 		limb.add(limbBox);
 		return limb;
 	}
-	
+
 	/**
 	 * A method called on the character when time moves forward.
 	 */
@@ -210,7 +209,7 @@ function Character() {
 
 }
 
-/** 
+/**
   * The world in which Boxy Run takes place.
   */
 function World(element) {
@@ -223,7 +222,7 @@ function World(element) {
 
 	// Initialize the world.
 	init();
-	
+
 	/**
 	  * Builds the renderer, scene, lights, camera, and the character,
 	  * then begins the rendering loop.
@@ -268,9 +267,9 @@ function World(element) {
 
 		// Begin the rendering loop.
 		loop();
-		
+
 	}
-	
+
 	/**
 	  * The main animation loop.
 	  */
@@ -288,5 +287,5 @@ function World(element) {
 		camera.aspect = window.innerWidth / window.innerHeight;
 		camera.updateProjectionMatrix();
 	}
-	
+
 }

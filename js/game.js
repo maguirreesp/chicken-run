@@ -30,23 +30,33 @@ var Colors = {
 
 var deg2Rad = Math.PI / 180;
 
-// Make a new world when the page is loaded.
-window.addEventListener('load', function(){
-	new World();
-});
+const audioElement = new Audio('https://storage.googleapis.com/flapping-enter.appspot.com/chill-song.mp3');
 
-/** 
+let character = null;
+let paused = true;
+let gameOver = false;
+
+function startGame() {
+	paused = false;
+	audioElement.play()
+	character.onUnpause();
+	document.getElementById("variable-content").style.visibility = "hidden";
+	document.getElementById("controls").style.display = "none";
+}
+
+function resetGame() {
+	document.location.reload(true);
+}
+
+/**
  *
  * THE WORLD
- * 
- * The world in which Boxy Run takes place.
  *
  */
 
-/** 
+/**
   * A class of which the world is an instance. Initializes the game
   * and contains the main game loop.
-  *
   */
 function World() {
 
@@ -54,13 +64,13 @@ function World() {
 	var self = this;
 
 	// Scoped variables in this world.
-	var element, scene, camera, character, renderer, light,
-		objects, paused, keysAllowed, score, difficulty,
-		treePresenceProb, maxTreeSize, fogDistance, gameOver;
+	var element, scene, camera, renderer, light,
+		objects, keysAllowed, score, difficulty,
+		treePresenceProb, maxTreeSize, fogDistance;
 
 	// Initialize the world.
 	init();
-	
+
 	/**
 	  * Builds the renderer, scene, lights, camera, and the character,
 	  * then begins the rendering loop.
@@ -113,66 +123,57 @@ function World() {
 			createRowOfTrees(i * -3000, treePresenceProb, 0.5, maxTreeSize);
 		}
 
-		// The game is paused to begin with and the game is not over.
-		gameOver = false;
-		paused = true;
-
 		// Start receiving feedback from the player.
-		var left = 37;
-		var up = 38;
-		var right = 39;
-		var p = 80;
-		
-		keysAllowed = {};
-		document.addEventListener(
-			'keydown',
-			function(e) {
-				if (!gameOver) {
-					var key = e.keyCode;
-					if (keysAllowed[key] === false) return;
-					keysAllowed[key] = false;
-					if (paused && !collisionsDetected() && key > 18) {
-						paused = false;
-						character.onUnpause();
-						document.getElementById(
-							"variable-content").style.visibility = "hidden";
-						document.getElementById(
-							"controls").style.display = "none";
-					} else {
-						if (key == p) {
-							paused = true;
-							character.onPause();
-							document.getElementById(
-								"variable-content").style.visibility = "visible";
-							document.getElementById(
-								"variable-content").innerHTML = 
-								"Game is paused. Press any key to resume.";
-						}
-						if (key == up && !paused) {
-							character.onUpKeyPressed();
-						}
-						if (key == left && !paused) {
-							character.onLeftKeyPressed();
-						}
-						if (key == right && !paused) {
-							character.onRightKeyPressed();
-						}
-					}
-				}
-			}
-		);
-		document.addEventListener(
-			'keyup',
-			function(e) {
-				keysAllowed[e.keyCode] = true;
-			}
-		);
-		document.addEventListener(
-			'focus',
-			function(e) {
-				keysAllowed = {};
-			}
-		);
+		// var left = 37;
+		// var up = 38;
+		// var right = 39;
+		// var p = 80;
+
+		// keysAllowed = {};
+		// document.addEventListener(
+		// 	'keydown',
+		// 	function(e) {
+		// 		if (!gameOver) {
+		// 			var key = e.keyCode;
+		// 			if (keysAllowed[key] === false) return;
+		// 			keysAllowed[key] = false;
+		// 			if (paused && !collisionsDetected() && key > 18) {
+		// 				startGame();
+		// 			} else {
+		// 				if (key == p) {
+		// 					paused = true;
+		// 					character.onPause();
+		// 					document.getElementById(
+		// 						"variable-content").style.visibility = "visible";
+		// 					document.getElementById(
+		// 						"variable-content").innerHTML =
+		// 						"Game is paused. Press any key to resume.";
+		// 				}
+		// 				if (key == up && !paused) {
+		// 					character.onUpKeyPressed();
+		// 				}
+		// 				if (key == left && !paused) {
+		// 					character.onLeftKeyPressed();
+		// 				}
+		// 				if (key == right && !paused) {
+		// 					character.onRightKeyPressed();
+		// 				}
+		// 			}
+		// 		}
+		// 	}
+		// );
+		// document.addEventListener(
+		// 	'keyup',
+		// 	function(e) {
+		// 		keysAllowed[e.keyCode] = true;
+		// 	}
+		// );
+		// document.addEventListener(
+		// 	'focus',
+		// 	function(e) {
+		// 		keysAllowed = {};
+		// 	}
+		// );
 
 		// Initialize the scores and difficulty.
 		score = 0;
@@ -253,6 +254,7 @@ function World() {
 			// Check for collisions between the character and objects.
 			if (collisionsDetected()) {
 				gameOver = true;
+				audioElement.pause();
 				paused = true;
 				document.addEventListener(
         			'keydown',
@@ -263,58 +265,55 @@ function World() {
     			);
     			var variableContent = document.getElementById("variable-content");
     			variableContent.style.visibility = "visible";
-    			variableContent.innerHTML = 
-    				"Game over! Press the down arrow to try again.";
+    			variableContent.innerHTML =
+    				"Game over! Presiona la flecha hacia abajo para reiniciar.";
     			var table = document.getElementById("ranks");
-    			var rankNames = ["Typical Engineer", "Couch Potato", "Weekend Jogger", "Daily Runner",
-    				"Local Prospect", "Regional Star", "National Champ", "Second Mo Farah"];
-    			var rankIndex = Math.floor(score / 15000);
+    			// var rankNames = ["Typical Engineer", "Couch Potato", "Weekend Jogger", "Daily Runner",
+    			// 	"Local Prospect", "Regional Star", "National Champ", "Second Mo Farah"];
+    			// var rankIndex = Math.floor(score / 15000);
 
 				// If applicable, display the next achievable rank.
-				if (score < 124000) {
-					var nextRankRow = table.insertRow(0);
-					nextRankRow.insertCell(0).innerHTML = (rankIndex <= 5)
-						? "".concat((rankIndex + 1) * 15, "k-", (rankIndex + 2) * 15, "k")
-						: (rankIndex == 6)
-							? "105k-124k"
-							: "124k+";
-					nextRankRow.insertCell(1).innerHTML = "*Score within this range to earn the next rank*";
-				}
+				// if (score < 124000) {
+				// 	var nextRankRow = table.insertRow(0);
+				// 	nextRankRow.insertCell(0).innerHTML = (rankIndex <= 5)
+				// 		? "".concat((rankIndex + 1) * 15, "k-", (rankIndex + 2) * 15, "k")
+				// 		: (rankIndex == 6)
+				// 			? "105k-124k"
+				// 			: "124k+";
+				// 	nextRankRow.insertCell(1).innerHTML = "*Score within this range to earn the next rank*";
+				// }
 
 				// Display the achieved rank.
-				var achievedRankRow = table.insertRow(0);
-				achievedRankRow.insertCell(0).innerHTML = (rankIndex <= 6)
-					? "".concat(rankIndex * 15, "k-", (rankIndex + 1) * 15, "k").bold()
-					: (score < 124000)
-						? "105k-124k".bold()
-						: "124k+".bold();
-				achievedRankRow.insertCell(1).innerHTML = (rankIndex <= 6)
-					? "Congrats! You're a ".concat(rankNames[rankIndex], "!").bold()
-					: (score < 124000)
-						? "Congrats! You're a ".concat(rankNames[7], "!").bold()
-						: "Congrats! You exceeded the creator's high score of 123790 and beat the game!".bold();
+				// var achievedRankRow = table.insertRow(0);
+				// achievedRankRow.insertCell(0).innerHTML = (rankIndex <= 6)
+				// 	? "".concat(rankIndex * 15, "k-", (rankIndex + 1) * 15, "k").bold()
+				// 	: (score < 124000)
+				// 		? "105k-124k".bold()
+				// 		: "124k+".bold();
+				// achievedRankRow.insertCell(1).innerHTML = (rankIndex <= 6)
+				// 	? "Congrats! You're a ".concat(rankNames[rankIndex], "!").bold()
+				// 	: (score < 124000)
+				// 		? "Congrats! You're a ".concat(rankNames[7], "!").bold()
+				// 		: "Congrats! You exceeded the creator's high score of 123790 and beat the game!".bold();
 
-    			// Display all ranks lower than the achieved rank.
-    			if (score >= 120000) {
-    				rankIndex = 7;
-    			}
-    			for (var i = 0; i < rankIndex; i++) {
-    				var row = table.insertRow(i);
-    				row.insertCell(0).innerHTML = "".concat(i * 15, "k-", (i + 1) * 15, "k");
-    				row.insertCell(1).innerHTML = rankNames[i];
-    			}
-    			if (score > 124000) {
-    				var row = table.insertRow(7);
-    				row.insertCell(0).innerHTML = "105k-124k";
-    				row.insertCell(1).innerHTML = rankNames[7];
-    			}
+    		// 	// Display all ranks lower than the achieved rank.
+    		// 	if (score >= 120000) {
+    		// 		rankIndex = 7;
+    		// 	}
+    		// 	for (var i = 0; i < rankIndex; i++) {
+    		// 		var row = table.insertRow(i);
+    		// 		row.insertCell(0).innerHTML = "".concat(i * 15, "k-", (i + 1) * 15, "k");
+    		// 		row.insertCell(1).innerHTML = rankNames[i];
+    		// 	}
+    		// 	if (score > 124000) {
+    		// 		var row = table.insertRow(7);
+    		// 		row.insertCell(0).innerHTML = "105k-124k";
+    		// 		row.insertCell(1).innerHTML = rankNames[7];
+    		// 	}
+				}
 
-			}
-
-			// Update the scores.
-			score += 10;
+			score += 1;
 			document.getElementById("score").innerHTML = score;
-
 		}
 
 		// Render the page and repeat.
@@ -337,7 +336,7 @@ function World() {
 	 * @param {number} POSITION The z-position of the row of trees.
  	 * @param {number} PROBABILITY The probability that a given lane in the row
  	 *                             has a tree.
- 	 * @param {number} MINSCALE The minimum size of the trees. The trees have a 
+ 	 * @param {number} MINSCALE The minimum size of the trees. The trees have a
  	 *							uniformly distributed size from minScale to maxScale.
  	 * @param {number} MAXSCALE The maximum size of the trees.
  	 *
@@ -366,20 +365,20 @@ function World() {
  		var charMinZ = character.element.position.z - 40;
  		var charMaxZ = character.element.position.z + 40;
  		for (var i = 0; i < objects.length; i++) {
- 			if (objects[i].collides(charMinX, charMaxX, charMinY, 
+ 			if (objects[i].collides(charMinX, charMaxX, charMinY,
  					charMaxY, charMinZ, charMaxZ)) {
  				return true;
  			}
  		}
  		return false;
  	}
-	
+
 }
 
-/** 
+/**
  *
  * IMPORTANT OBJECTS
- * 
+ *
  * The character and environmental objects in the game.
  *
  */
@@ -404,7 +403,7 @@ function Character() {
 	init();
 
 	/**
-	  * Builds the character in depth-first order. The parts of are 
+	  * Builds the character in depth-first order. The parts of are
   	  * modelled by the following object hierarchy:
 	  *
 	  * - character (this.element)
@@ -423,7 +422,7 @@ function Character() {
 	  *
 	  * Also set up the starting values for evolving parameters throughout
 	  * the game.
-	  * 
+	  *
 	  */
 	function init() {
 
@@ -474,20 +473,6 @@ function Character() {
 
 	}
 
-	/**
-	 * Creates and returns a limb with an axis of rotation at the top.
-	 *
-	 * @param {number} DX The width of the limb.
-	 * @param {number} DY The length of the limb.
-	 * @param {number} DZ The depth of the limb.
-	 * @param {color} COLOR The color of the limb.
-	 * @param {number} X The x-coordinate of the rotation center.
-	 * @param {number} Y The y-coordinate of the rotation center.
-	 * @param {number} Z The z-coordinate of the rotation center.
-	 * @return {THREE.GROUP} A group that includes a box representing
-	 *                       the limb, with the specified properties.
-	 *
-	 */
 	function createLimb(dx, dy, dz, color, x, y, z) {
 	    var limb = createGroup(x, y, z);
 	    var offset = -1 * (Math.max(dx, dz) / 2 + dy / 2);
@@ -495,13 +480,13 @@ function Character() {
 		limb.add(limbBox);
 		return limb;
 	}
-	
+
 	/**
 	 * A method called on the character when time moves forward.
 	 */
 	this.update = function() {
 
-		// Obtain the curren time for future calculations.
+		// Obtain the current time for future calculations.
 		var currentTime = new Date() / 1000;
 
 		// Apply actions to the character if none are currently being
@@ -639,39 +624,39 @@ console.log("🌱 Se creó un huevo en:", x, y, z, "con escala:", s);
 
 	// Este será el mesh 3D para el huevo. (Contenedor vacío)
 	this.mesh = new THREE.Object3D(); //Clase objeto 3D, base para un objeto.
-    var eggMaterial = new THREE.MeshPhongMaterial ({ 
+  var eggMaterial = new THREE.MeshPhongMaterial ({
 		color: Colors.sand,
 		shininess: 30,
 		flatShading: true
-	}); //Material del huevo y su color.
+	});
 
-    var egg = waveCreateEgg(800, 600, eggMaterial); //Forma del huevo, con tamaño personalizado.
-	
+  var egg = waveCreateEgg(800, 600, eggMaterial); //Forma del huevo, con tamaño personalizado.
+
 	egg.position.y = 60; //Esto es para levantar al huevo sobre el eje y.
 	// Se activan las sombras del huevo.
 	egg.castShadow = true;
 	egg.receiveShadow = true;
 
-    this.mesh.add(egg); //Aquí se añade la mesh con las variables que se crearon anteriormente.
-    this.mesh.position.set(x, y, z); 
-  
-    this.mesh.scale.set(s, s, s); //Escala del huevo. (s = escala general)
+	this.mesh.add(egg); //Aquí se añade la mesh con las variables que se crearon anteriormente.
+	this.mesh.position.set(x, y, z);
+
+	this.mesh.scale.set(s, s, s); //Escala del huevo. (s = escala general)
 	this.scale = s; //Guarda la escala.
 
 	/**
 	Esta función detecta la colisión del huevo y una caja.
 	 */
-    this.collides = function(minX, maxX, minY, maxY, minZ, maxZ) {
-    	var eggMinX = self.mesh.position.x - this.scale * 250;
-    	var eggMaxX = self.mesh.position.x + this.scale * 250;
-    	var eggMinY = self.mesh.position.y;
-    	var eggMaxY = self.mesh.position.y + this.scale * 1150;
-    	var eggMinZ = self.mesh.position.z - this.scale * 250;
-    	var eggMaxZ = self.mesh.position.z + this.scale * 250;
-    	return eggMinX <= maxX && eggMaxX >= minX
-    		&& eggMinY <= maxY && eggMaxY >= minY
-    		&& eggMinZ <= maxZ && eggMaxZ >= minZ;
-    }
+	this.collides = function(minX, maxX, minY, maxY, minZ, maxZ) {
+		var eggMinX = self.mesh.position.x - this.scale * 250;
+		var eggMaxX = self.mesh.position.x + this.scale * 250;
+		var eggMinY = self.mesh.position.y;
+		var eggMaxY = self.mesh.position.y + this.scale * 1150;
+		var eggMinZ = self.mesh.position.z - this.scale * 250;
+		var eggMaxZ = self.mesh.position.z + this.scale * 250;
+		return eggMinX <= maxX && eggMaxX >= minX
+			&& eggMinY <= maxY && eggMaxY >= minY
+			&& eggMinZ <= maxZ && eggMaxZ >= minZ;
+	}
 
 }
 
@@ -706,10 +691,10 @@ function waveCreateEgg(w, h, material) {
 
 // Para un huevo más alto, w= 15, más gordo h=16, más liso arr= 48
 
-/** 
+/**
  *
  * UTILITY FUNCTIONS
- * 
+ *
  * Functions that simplify and minimize repeated code.
  *
  */
@@ -736,39 +721,16 @@ function sinusoid(frequency, minimum, maximum, phase, time) {
 	return average + offset;
 }
 
-/**
- * Creates an empty group of objects at a specified location.
- *
- * @param {number} X The x-coordinate of the group.
- * @param {number} Y The y-coordinate of the group.
- * @param {number} Z The z-coordinate of the group.
- * @return {Three.Group} An empty group at the specified coordinates.
- *
- */
 function createGroup(x, y, z) {
 	var group = new THREE.Group();
 	group.position.set(x, y, z);
 	return group;
 }
 
-/**
- * Creates and returns a simple box with the specified properties.
- *
- * @param {number} DX The width of the box.
- * @param {number} DY The height of the box.
- * @param {number} DZ The depth of the box.
- * @param {color} COLOR The color of the box.
- * @param {number} X The x-coordinate of the center of the box.
- * @param {number} Y The y-coordinate of the center of the box.
- * @param {number} Z The z-coordinate of the center of the box.
- * @param {boolean} NOTFLATSHADING True iff the flatShading is false.
- * @return {THREE.Mesh} A box with the specified properties.
- *
- */
 function createBox(dx, dy, dz, color, x, y, z, notFlatShading) {
     var geom = new THREE.BoxGeometry(dx, dy, dz);
     var mat = new THREE.MeshPhongMaterial({
-		color:color, 
+		color:color,
     	flatShading: notFlatShading != true
     });
     var box = new THREE.Mesh(geom, mat);
@@ -778,22 +740,7 @@ function createBox(dx, dy, dz, color, x, y, z, notFlatShading) {
     return box;
 }
 
-/**
- * Creates and returns a (possibly asymmetrical) cyinder with the 
- * specified properties.
- *
- * @param {number} RADIUSTOP The radius of the cylinder at the top.
- * @param {number} RADIUSBOTTOM The radius of the cylinder at the bottom.
- * @param {number} HEIGHT The height of the cylinder.
- * @param {number} RADIALSEGMENTS The number of segmented faces around 
- *                                the circumference of the cylinder.
- * @param {color} COLOR The color of the cylinder.
- * @param {number} X The x-coordinate of the center of the cylinder.
- * @param {number} Y The y-coordinate of the center of the cylinder.
- * @param {number} Z The z-coordinate of the center of the cylinder.
- * @return {THREE.Mesh} A box with the specified properties.
- */
-function createCylinder(radiusTop, radiusBottom, height, radialSegments, 
+function createCylinder(radiusTop, radiusBottom, height, radialSegments,
 						color, x, y, z) { //Aquí es donde van los valores asignados anteriormente, como el 1 en TOP.
     var geom = new THREE.CylinderGeometry(
     	radiusTop, radiusBottom, height, radialSegments);
@@ -807,3 +754,95 @@ function createCylinder(radiusTop, radiusBottom, height, radialSegments,
     cylinder.position.set(x, y, z);
     return cylinder;
 }
+
+let TMVariables = {
+	model: null,
+	webcam: null,
+	ctx: null,
+	maxPredictions: 0,
+	lastPrediction: null,
+	lastUpdatedCamera: 0,
+}
+
+async function loopCamera(timestamp) {
+		TMVariables.webcam.update();
+		TMVariables.lastUpdatedCamera = timestamp;
+		if(TMVariables.lastUpdatedCamera - timestamp < 1000 / 10) {
+			await predict();
+		}
+		window.requestAnimationFrame(loopCamera);
+}
+
+async function predict() {
+		const { pose, posenetOutput } = await TMVariables.model.estimatePose(TMVariables.webcam.canvas);
+		const prediction = await TMVariables.model.predict(posenetOutput);
+
+		for (let i = 0; i < TMVariables.maxPredictions; i++) {
+				if (prediction[i].probability.toFixed(2) > 0.8 && TMVariables.lastPrediction !== prediction[i].className) {
+					TMVariables.lastPrediction = prediction[i].className;
+					executeAction(prediction[i].className);
+				}
+		}
+		drawPose(pose);
+}
+
+function executeAction(action) {
+	if (gameOver) {
+		return;
+	}
+
+	switch (action) {
+		case "handsup":
+			if (paused) {
+				startGame();
+			} else {
+				character.onUpKeyPressed();
+			}
+			break;
+		case "left":
+			character.onLeftKeyPressed();
+			break;
+		case "right":
+			character.onRightKeyPressed();
+			break;
+	}
+}
+
+function drawPose(pose) {
+		if (TMVariables.webcam.canvas) {
+				TMVariables.ctx.drawImage(TMVariables.webcam.canvas, 0, 0);
+				// if (pose) {
+				// 		const minPartConfidence = 0.8;
+				// 		tmPose.drawKeypoints(pose.keypoints, minPartConfidence, TMVariables.ctx);
+				// 		tmPose.drawSkeleton(pose.keypoints, minPartConfidence, TMVariables.ctx);
+				// }
+		}
+}
+
+
+async function start() {
+ 	const URL = "https://teachablemachine.withgoogle.com/models/6WtQ-J_D9/";
+
+	const modelURL = URL + "model.json";
+	const metadataURL = URL + "metadata.json";
+	TMVariables.model = await tmPose.load(modelURL, metadataURL);
+	TMVariables.maxPredictions = TMVariables.model.getTotalClasses();
+
+	const size = 200;
+	const flip = true;
+	TMVariables.webcam = new tmPose.Webcam(size, size, flip);
+	await TMVariables.webcam.setup();
+	await TMVariables.webcam.play();
+	window.requestAnimationFrame(loopCamera);
+
+	const canvas = document.getElementById("canvas");
+	canvas.width = size; canvas.height = size;
+	TMVariables.ctx = canvas.getContext("2d");
+
+  // listenToStartMusic();
+  // listenToStopMusic();
+
+	new World();
+}
+
+window.addEventListener('load', start);
