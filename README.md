@@ -1,4 +1,4 @@
-# Boxy-Run
+# Chicken Run
 
 A Three.js survival game inspired by "Temple Run", developed for educational purposes for [Bit By Bit](http://littlebitbybit.org/).
 
