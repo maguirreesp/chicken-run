@@ -668,14 +668,13 @@ var color = randInt(0, 0xffffff);
 }
 
 function waveCreateEgg(w, h, material) {
-    // Se crea un arreglo vacío donde vamos a guardar los puntos 2D que van a definir la silueta lateral del huevo.
+    
     const arr = [];
 
-    // girth (grosor): altura total del huevo.
+    // girth (grosor)
     const girth = h;
 
     // apex (punta): controla qué tan puntiaguda o redondeada es la parte de arriba.
-    // Es un porcentaje de la altura (girth).
     const apex = girth * 0.111111111;
 
     // Este bucle recorre un semicírculo (180° = π radianes).
@@ -697,14 +696,35 @@ function waveCreateEgg(w, h, material) {
 }
 
 function createBrokenEgg(x, y, z, s, color){ //Función para crear un huevo roto.
-	console.log("🌱 Se creó un huevo roto en:", x, y, z, "con escala:", s);
+	console.log("Se creó un huevo roto en:", x, y, z, "con escala:", s);
+	const eggMaterial = new THREE.MeshPhongMaterial({
+		color: color,
+		shininess: 30,
+		flatShading: true
+	});
 	var group = new THREE.Object3D();
 	group.position.set(x, y, z);
 	group.scale.set(s, s, s);
 
-	return group;
-}
+	
+// Aquí se crean los fragmentos del huevo roto.
+var fragmento1 = new THREE.Mesh(new THREE.SphereGeometry(100, 12, 12), eggMaterial);
+fragmento1.position.set(50, 0, 0);
+group.add(fragmento1);
+fragmento1.rotation.x = Math.PI / 2;
+fragmento1.rotation.y = Math.PI / 2;
+fragmento1.rotation.z = Math.PI / 2;
 
+var fragmento2 = new THREE.Mesh(new THREE.SphereGeometry(80, 12, 12), eggMaterial);
+fragmento2.position.set(50, -20, 0);
+group.add(fragmento2);
+fragmento2.rotation.x = Math.PI / 2;
+fragmento2.rotation.y = Math.PI / 2;
+fragmento2.rotation.z = Math.PI / 2;
+
+return group;
+
+}
 
 // Para un huevo más alto, w= 15, más gordo h=16, más liso arr= 48
 
