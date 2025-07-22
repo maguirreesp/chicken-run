@@ -360,7 +360,7 @@ function World() {
 		for (var lane = -1; lane < 2; lane++) {
 			var randomNumber = Math.random();
 			if (randomNumber < probability) {
-				var scale = minScale + (maxScale - minScale) * Math.random();
+				var scale = 0.5; // O el tamaño fijo que prefieras
 				var tree = new Tree(lane * 800, 60, position, scale);
 				objects.push(tree);
 				scene.add(tree.mesh);
