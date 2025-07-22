@@ -1,4 +1,3 @@
-
 /**
  *
  * Chicken RUN
@@ -712,35 +711,43 @@ function waveCreateEgg(w, h, material) {
 
 
 function createBrokenEgg(x, y, z, s, color){
-	// El huevo original tiene un offset de +60 en Y
-	const yOffset = 60;
-	console.log("Se creó un huevo roto en:", x, y, z, "con escala:", s);
-	const eggMaterial = new THREE.MeshPhongMaterial({
-		color: color,
-		shininess: 30,
-		flatShading: true
-	});
-	var group = new THREE.Object3D();
-	group.position.set(x, y + yOffset, z);
-	group.scale.set(s, s, s);
+    const yOffset = 60;
+    console.log("Se creó un huevo roto en:", x, y, z, "con escala:", s);
+    const eggMaterial = new THREE.MeshPhongMaterial({
+        color: color,
+        shininess: 30,
+        flatShading: true
+    });
+    var group = new THREE.Object3D();
+    group.position.set(x, y + yOffset, z);
+    group.scale.set(s, s, s);
 
-	// Fragmentos del huevo roto
-	var fragmento1 = new THREE.Mesh(new THREE.SphereGeometry(100, 12, 12), eggMaterial);
-	fragmento1.position.set(100, 0, 0);
-	group.add(fragmento1);
-	fragmento1.rotation.x = Math.PI / 2;
-	fragmento1.rotation.y = Math.PI / 2;
-	fragmento1.rotation.z = Math.PI / 2;
+    // Array de puntos para los fragmentos (perfil de huevo)
+    const w = 200, h = 120;
+    const arr = [];
+    const girth = h;
+    const apex = girth * 0.111111111;
+    for (let rad = 0; rad <= Math.PI; rad += 0.1047) {
+        const px = (apex * Math.cos(rad) + girth) * Math.sin(rad);
+        const py = -Math.cos(rad) * w;
+        arr.push(new THREE.Vector2(px, py));
+    }
 
-	var fragmento2 = new THREE.Mesh(new THREE.SphereGeometry(80, 12, 12), eggMaterial);
-	fragmento2.position.set(-100, 20, 0);
-	group.add(fragmento2);
-	fragmento2.rotation.x = Math.PI / 2;
-	fragmento2.rotation.y = Math.PI / 2;
-	fragmento2.rotation.z = Math.PI / 2;
+    var fragmento1 = new THREE.Mesh(new THREE.LatheGeometry(arr, 24), eggMaterial);
+    fragmento1.position.set(200, 0, 0);
+    group.add(fragmento1);
+    fragmento1.rotation.x = Math.PI / 2;
+    fragmento1.rotation.y = Math.PI / 2;
+    fragmento1.rotation.z = Math.PI / 2;
 
-	return group;
+    var fragmento2 = new THREE.Mesh(new THREE.LatheGeometry(arr, 24), eggMaterial);
+    fragmento2.position.set(-200, 20, 0);
+    group.add(fragmento2);
+    fragmento2.rotation.x = Math.PI / 2;
+    fragmento2.rotation.y = Math.PI / 2;
+    fragmento2.rotation.z = Math.PI / 2;
 
+    return group;
 }
 
 // Para un huevo más alto, w= 15, más gordo h=16, más liso arr= 48
