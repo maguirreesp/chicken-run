@@ -254,7 +254,9 @@ function World() {
 			// Check for collisions between the character and objects.
 			var collidedTree = collisionsDetected();
 			if (collidedTree) {
-				scene.remove(collidedTree.eggMesh); // 'tree' es la instancia del huevo que colisionó
+				// Elimina el huevo completo de la escena
+				scene.remove(collidedTree.mesh);
+				// Crea los fragmentos en la misma posición y escala
 				var brokenEgg = createBrokenEgg(
 					collidedTree.mesh.position.x, 
 					collidedTree.mesh.position.y, 
@@ -708,7 +710,10 @@ function waveCreateEgg(w, h, material) {
 	return new THREE.Mesh(new THREE.LatheGeometry(arr, 24), material); // 24 = resolución (más segmentos = más suave)
 }
 
-function createBrokenEgg(x, y, z, s, color){ //Función para crear un huevo roto.
+
+function createBrokenEgg(x, y, z, s, color){
+	// El huevo original tiene un offset de +60 en Y
+	const yOffset = 60;
 	console.log("Se creó un huevo roto en:", x, y, z, "con escala:", s);
 	const eggMaterial = new THREE.MeshPhongMaterial({
 		color: color,
@@ -716,25 +721,25 @@ function createBrokenEgg(x, y, z, s, color){ //Función para crear un huevo roto
 		flatShading: true
 	});
 	var group = new THREE.Object3D();
-	group.position.set(x, y, z);
+	group.position.set(x, y + yOffset, z);
 	group.scale.set(s, s, s);
-	
-// Aquí se crean los fragmentos del huevo roto.
-var fragmento1 = new THREE.Mesh(new THREE.SphereGeometry(100, 12, 12), eggMaterial);
-fragmento1.position.set(50, 0, 0);
-group.add(fragmento1);
-fragmento1.rotation.x = Math.PI / 2;
-fragmento1.rotation.y = Math.PI / 2;
-fragmento1.rotation.z = Math.PI / 2;
 
-var fragmento2 = new THREE.Mesh(new THREE.SphereGeometry(80, 12, 12), eggMaterial);
-fragmento2.position.set(-50, 20, 0); //cambio solo en eje x.
-group.add(fragmento2);
-fragmento2.rotation.x = Math.PI / 2;
-fragmento2.rotation.y = Math.PI / 2;
-fragmento2.rotation.z = Math.PI / 2;
+	// Fragmentos del huevo roto
+	var fragmento1 = new THREE.Mesh(new THREE.SphereGeometry(100, 12, 12), eggMaterial);
+	fragmento1.position.set(50, 0, 0);
+	group.add(fragmento1);
+	fragmento1.rotation.x = Math.PI / 2;
+	fragmento1.rotation.y = Math.PI / 2;
+	fragmento1.rotation.z = Math.PI / 2;
 
-return group;
+	var fragmento2 = new THREE.Mesh(new THREE.SphereGeometry(80, 12, 12), eggMaterial);
+	fragmento2.position.set(-50, 20, 0);
+	group.add(fragmento2);
+	fragmento2.rotation.x = Math.PI / 2;
+	fragmento2.rotation.y = Math.PI / 2;
+	fragmento2.rotation.z = Math.PI / 2;
+
+	return group;
 
 }
 
