@@ -3,7 +3,7 @@
  *
  * Chicken RUN
  * ----
- * Simple Temple-Run-esque game, created with love by Wan Fung Chui.
+ * Simple Temple-Run-esque game, created with love by Coding Chickens.
  *
  */
 
@@ -627,7 +627,7 @@ console.log("🌱 Se creó un huevo en:", x, y, z, "con escala:", s);
 
 	// Este será el mesh 3D para el huevo. (Contenedor vacío)
 	this.mesh = new THREE.Object3D(); //Clase objeto 3D, base para un objeto.
-  var color = function randInt(min, max) {
+  var color = function randInt(min, max) {  //Función para aleatorizar el color del huevo.
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 var color = randInt(0, 0xffffff);
@@ -637,7 +637,7 @@ var color = randInt(0, 0xffffff);
 		flatShading: true
 	});
 	
-  var egg = waveCreateEgg(800, 600, eggMaterial); //Forma del huevo, con tamaño personalizado.
+  var egg = waveCreateEgg(600, 400, eggMaterial); //Forma del huevo, con tamaño personalizado.
 
 	egg.position.y = 60; //Esto es para levantar al huevo sobre el eje y.
 	// Se activan las sombras del huevo.
@@ -695,6 +695,16 @@ function waveCreateEgg(w, h, material) {
     // LatheGeometry gira el perfil 2D alrededor del eje Y para hacer una figura 3D.
     return new THREE.Mesh(new THREE.LatheGeometry(arr, 24), material); // 24 = resolución (más segmentos = más suave)
 }
+
+function createBrokenEgg(x, y, z, s, color){ //Función para crear un huevo roto.
+	console.log("🌱 Se creó un huevo roto en:", x, y, z, "con escala:", s);
+	var group = new THREE.Object3D();
+	group.position.set(x, y, z);
+	group.scale.set(s, s, s);
+
+	return group;
+}
+
 
 // Para un huevo más alto, w= 15, más gordo h=16, más liso arr= 48
 
@@ -828,8 +838,7 @@ function drawPose(pose) {
 
 
 async function start() {
- 	const URL = "https://teachablemachine.withgoogle.com/models/AqBpnlbyh/";
-
+ 	const URL = "https://teachablemachine.withgoogle.com/models/f3vA4_8U8/";
 	const modelURL = URL + "model.json";
 	const metadataURL = URL + "metadata.json";
 	TMVariables.model = await tmPose.load(modelURL, metadataURL);
