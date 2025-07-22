@@ -117,10 +117,10 @@ function World() {
 		scene.add(ground);
 
 		objects = [];
-		treePresenceProb = 0.1; // Less eggs.
+		treePresenceProb = 0.3; // Less eggs.
 		maxTreeSize = 0.5;
 		for (var i = 1; i < 8; i++) {
-			createRowOfTrees(i * -3000, treePresenceProb, 0.1, maxTreeSize);
+			createRowOfTrees(i * -3000, treePresenceProb, 0.3, maxTreeSize);
 		}
 
 		// Start receiving feedback from the player.
@@ -726,14 +726,14 @@ function createBrokenEgg(x, y, z, s, color){
 
 	// Fragmentos del huevo roto
 	var fragmento1 = new THREE.Mesh(new THREE.SphereGeometry(100, 12, 12), eggMaterial);
-	fragmento1.position.set(50, 0, 0);
+	fragmento1.position.set(100, 0, 0);
 	group.add(fragmento1);
 	fragmento1.rotation.x = Math.PI / 2;
 	fragmento1.rotation.y = Math.PI / 2;
 	fragmento1.rotation.z = Math.PI / 2;
 
 	var fragmento2 = new THREE.Mesh(new THREE.SphereGeometry(80, 12, 12), eggMaterial);
-	fragmento2.position.set(-50, 20, 0);
+	fragmento2.position.set(-100, 20, 0);
 	group.add(fragmento2);
 	fragmento2.rotation.x = Math.PI / 2;
 	fragmento2.rotation.y = Math.PI / 2;
