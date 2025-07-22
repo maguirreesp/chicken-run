@@ -258,20 +258,20 @@ function World() {
 				audioElement.pause();
 				paused = true;
 				document.addEventListener(
-        			'keydown',
-        			function(e) {
-        				if (e.keyCode == 40)
-            			document.location.reload(true);
-        			}
-    			);
-    			var variableContent = document.getElementById("variable-content");
-    			variableContent.style.visibility = "visible";
-    			variableContent.innerHTML =
-    				"Game over! Presiona la flecha hacia abajo para reiniciar.";
-    			var table = document.getElementById("ranks");
-    			// var rankNames = ["Typical Engineer", "Couch Potato", "Weekend Jogger", "Daily Runner",
-    			// 	"Local Prospect", "Regional Star", "National Champ", "Second Mo Farah"];
-    			// var rankIndex = Math.floor(score / 15000);
+					'keydown',
+					function(e) {
+						if (e.keyCode == 40)
+						document.location.reload(true);
+					}
+				);
+				var variableContent = document.getElementById("variable-content");
+				variableContent.style.visibility = "visible";
+				variableContent.innerHTML =
+					"Game over! Presiona la flecha hacia abajo para reiniciar.";
+				var table = document.getElementById("ranks");
+				// var rankNames = ["Typical Engineer", "Couch Potato", "Weekend Jogger", "Daily Runner",
+				// 	"Local Prospect", "Regional Star", "National Champ", "Second Mo Farah"];
+				// var rankIndex = Math.floor(score / 15000);
 
 				// If applicable, display the next achievable rank.
 				// if (score < 124000) {
@@ -297,20 +297,20 @@ function World() {
 				// 		? "Congrats! You're a ".concat(rankNames[7], "!").bold()
 				// 		: "Congrats! You exceeded the creator's high score of 123790 and beat the game!".bold();
 
-    		// 	// Display all ranks lower than the achieved rank.
-    		// 	if (score >= 120000) {
-    		// 		rankIndex = 7;
-    		// 	}
-    		// 	for (var i = 0; i < rankIndex; i++) {
-    		// 		var row = table.insertRow(i);
-    		// 		row.insertCell(0).innerHTML = "".concat(i * 15, "k-", (i + 1) * 15, "k");
-    		// 		row.insertCell(1).innerHTML = rankNames[i];
-    		// 	}
-    		// 	if (score > 124000) {
-    		// 		var row = table.insertRow(7);
-    		// 		row.insertCell(0).innerHTML = "105k-124k";
-    		// 		row.insertCell(1).innerHTML = rankNames[7];
-    		// 	}
+			// 	// Display all ranks lower than the achieved rank.
+			// 	if (score >= 120000) {
+			// 		rankIndex = 7;
+			// 	}
+			// 	for (var i = 0; i < rankIndex; i++) {
+			// 		var row = table.insertRow(i);
+			// 		row.insertCell(0).innerHTML = "".concat(i * 15, "k-", (i + 1) * 15, "k");
+			// 		row.insertCell(1).innerHTML = rankNames[i];
+			// 	}
+			// 	if (score > 124000) {
+			// 		var row = table.insertRow(7);
+			// 		row.insertCell(0).innerHTML = "105k-124k";
+			// 		row.insertCell(1).innerHTML = rankNames[7];
+			// 	}
 				}
 
 			score += 1;
@@ -335,12 +335,12 @@ function World() {
 	 * Creates and returns a row of trees according to the specifications.
 	 *
 	 * @param {number} POSITION The z-position of the row of trees.
- 	 * @param {number} PROBABILITY The probability that a given lane in the row
- 	 *                             has a tree.
- 	 * @param {number} MINSCALE The minimum size of the trees. The trees have a
- 	 *							uniformly distributed size from minScale to maxScale.
- 	 * @param {number} MAXSCALE The maximum size of the trees.
- 	 *
+	 * @param {number} PROBABILITY The probability that a given lane in the row
+	 *                             has a tree.
+	 * @param {number} MINSCALE The minimum size of the trees. The trees have a
+	 *							uniformly distributed size from minScale to maxScale.
+	 * @param {number} MAXSCALE The maximum size of the trees.
+	 *
 	 */
 	function createRowOfTrees(position, probability, minScale, maxScale) {
 		for (var lane = -1; lane < 2; lane++) {
@@ -358,21 +358,21 @@ function World() {
 	 * Returns true if and only if the character is currently colliding with
 	 * an object on the map.
 	 */
- 	function collisionsDetected() {
- 		var charMinX = character.element.position.x - 115;
- 		var charMaxX = character.element.position.x + 115;
- 		var charMinY = character.element.position.y - 310;
- 		var charMaxY = character.element.position.y + 320;
- 		var charMinZ = character.element.position.z - 40;
- 		var charMaxZ = character.element.position.z + 40;
- 		for (var i = 0; i < objects.length; i++) {
- 			if (objects[i].collides(charMinX, charMaxX, charMinY,
- 					charMaxY, charMinZ, charMaxZ)) {
- 				return true;
- 			}
- 		}
- 		return false;
- 	}
+	function collisionsDetected() {
+		var charMinX = character.element.position.x - 115;
+		var charMaxX = character.element.position.x + 115;
+		var charMinY = character.element.position.y - 310;
+		var charMaxY = character.element.position.y + 320;
+		var charMinZ = character.element.position.z - 40;
+		var charMaxZ = character.element.position.z + 40;
+		for (var i = 0; i < objects.length; i++) {
+			if (objects[i].collides(charMinX, charMaxX, charMinY,
+					charMaxY, charMinZ, charMaxZ)) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 }
 
@@ -405,7 +405,7 @@ function Character() {
 
 	/**
 	  * Builds the character in depth-first order. The parts of are
-  	  * modelled by the following object hierarchy:
+	  * modelled by the following object hierarchy:
 	  *
 	  * - character (this.element)
 	  *    - head
@@ -475,8 +475,8 @@ function Character() {
 	}
 
 	function createLimb(dx, dy, dz, color, x, y, z) {
-	    var limb = createGroup(x, y, z);
-	    var offset = -1 * (Math.max(dx, dz) / 2 + dy / 2);
+		var limb = createGroup(x, y, z);
+		var offset = -1 * (Math.max(dx, dz) / 2 + dy / 2);
 		var limbBox = createBox(dx, dy, dz, color, 0, offset, 0);
 		limb.add(limbBox);
 		return limb;
@@ -668,31 +668,31 @@ var color = randInt(0, 0xffffff);
 }
 
 function waveCreateEgg(w, h, material) {
-    
-    const arr = [];
+	
+	const arr = [];
 
-    // girth (grosor)
-    const girth = h;
+	// girth (grosor)
+	const girth = h;
 
-    // apex (punta): controla qué tan puntiaguda o redondeada es la parte de arriba.
-    const apex = girth * 0.111111111;
+	// apex (punta): controla qué tan puntiaguda o redondeada es la parte de arriba.
+	const apex = girth * 0.111111111;
 
-    // Este bucle recorre un semicírculo (180° = π radianes).
-    // Crea puntos desde la base hasta la parte superior del huevo.
-    for (let rad = 0; rad <= Math.PI; rad += 0.1047) {
-        // Calculamos coordenadas x e y para cada punto de la silueta.
-        const x = (apex * Math.cos(rad) + girth) * Math.sin(rad);// x define el grosor (forma curva del huevo).
+	// Este bucle recorre un semicírculo (180° = π radianes).
+	// Crea puntos desde la base hasta la parte superior del huevo.
+	for (let rad = 0; rad <= Math.PI; rad += 0.1047) {
+		// Calculamos coordenadas x e y para cada punto de la silueta.
+		const x = (apex * Math.cos(rad) + girth) * Math.sin(rad);// x define el grosor (forma curva del huevo).
 
-        // y define la altura en ese punto. El valor negativo voltea el huevo para que esté parado.
-        const y = -Math.cos(rad) * w;
+		// y define la altura en ese punto. El valor negativo voltea el huevo para que esté parado.
+		const y = -Math.cos(rad) * w;
 
-        // Creamos un punto 2D con esas coordenadas y lo agregamos al arreglo.
-        arr.push(new THREE.Vector2(x, y));
-    }
+		// Creamos un punto 2D con esas coordenadas y lo agregamos al arreglo.
+		arr.push(new THREE.Vector2(x, y));
+	}
 
-    // Usamos esos puntos para crear una geometría con forma de huevo.
-    // LatheGeometry gira el perfil 2D alrededor del eje Y para hacer una figura 3D.
-    return new THREE.Mesh(new THREE.LatheGeometry(arr, 24), material); // 24 = resolución (más segmentos = más suave)
+	// Usamos esos puntos para crear una geometría con forma de huevo.
+	// LatheGeometry gira el perfil 2D alrededor del eje Y para hacer una figura 3D.
+	return new THREE.Mesh(new THREE.LatheGeometry(arr, 24), material); // 24 = resolución (más segmentos = más suave)
 }
 
 function createBrokenEgg(x, y, z, s, color){ //Función para crear un huevo roto.
@@ -716,7 +716,7 @@ fragmento1.rotation.y = Math.PI / 2;
 fragmento1.rotation.z = Math.PI / 2;
 
 var fragmento2 = new THREE.Mesh(new THREE.SphereGeometry(80, 12, 12), eggMaterial);
-fragmento2.position.set(50, -20, 0);
+fragmento2.position.set(-50, 20, 0);
 group.add(fragmento2);
 fragmento2.rotation.x = Math.PI / 2;
 fragmento2.rotation.y = Math.PI / 2;
@@ -765,31 +765,31 @@ function createGroup(x, y, z) {
 }
 
 function createBox(dx, dy, dz, color, x, y, z, notFlatShading) {
-    var geom = new THREE.BoxGeometry(dx, dy, dz);
-    var mat = new THREE.MeshPhongMaterial({
+	var geom = new THREE.BoxGeometry(dx, dy, dz);
+	var mat = new THREE.MeshPhongMaterial({
 		color:color,
-    	flatShading: notFlatShading != true
-    });
-    var box = new THREE.Mesh(geom, mat);
-    box.castShadow = true;
-    box.receiveShadow = true;
-    box.position.set(x, y, z);
-    return box;
+		flatShading: notFlatShading != true
+	});
+	var box = new THREE.Mesh(geom, mat);
+	box.castShadow = true;
+	box.receiveShadow = true;
+	box.position.set(x, y, z);
+	return box;
 }
 
 function createCylinder(radiusTop, radiusBottom, height, radialSegments,
 						color, x, y, z) { //Aquí es donde van los valores asignados anteriormente, como el 1 en TOP.
-    var geom = new THREE.CylinderGeometry(
-    	radiusTop, radiusBottom, height, radialSegments);
-    var mat = new THREE.MeshPhongMaterial({
-    	color: color,
-    	flatShading: true
-    });
-    var cylinder = new THREE.Mesh(geom, mat);
-    cylinder.castShadow = true;
-    cylinder.receiveShadow = true;
-    cylinder.position.set(x, y, z);
-    return cylinder;
+	var geom = new THREE.CylinderGeometry(
+		radiusTop, radiusBottom, height, radialSegments);
+	var mat = new THREE.MeshPhongMaterial({
+		color: color,
+		flatShading: true
+	});
+	var cylinder = new THREE.Mesh(geom, mat);
+	cylinder.castShadow = true;
+	cylinder.receiveShadow = true;
+	cylinder.position.set(x, y, z);
+	return cylinder;
 }
 
 let TMVariables = {
@@ -858,7 +858,7 @@ function drawPose(pose) {
 
 
 async function start() {
- 	const URL = "https://teachablemachine.withgoogle.com/models/f3vA4_8U8/";
+	const URL = "https://teachablemachine.withgoogle.com/models/f3vA4_8U8/";
 	const modelURL = URL + "model.json";
 	const metadataURL = URL + "metadata.json";
 	TMVariables.model = await tmPose.load(modelURL, metadataURL);
