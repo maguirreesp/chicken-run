@@ -237,12 +237,12 @@ function World() {
 				scene.fog.far = fogDistance;
 			}
 
-			// Move the trees closer to the character.
+			// Move the eggs closer to the character.
 			objects.forEach(function(object) {
-				object.mesh.position.z += 100;
+				object.mesh.position.z += 60;
 			});
 
-			// Remove trees that are outside of the world.
+			// Remove eggs that are outside of the world.
 			objects = objects.filter(function(object) {
 				return object.mesh.position.z < 0;
 			});
@@ -418,74 +418,81 @@ function Character() {
 	init();
 
 	/**
-	  * Builds the character in depth-first order. The parts of are
-	  * modelled by the following object hierarchy:
-	  *
-	  * - character (this.element)
-	  *    - head
-	  *       - face
-	  *       - hair
-	  *    - torso
-	  *    - leftArm
-	  *       - leftLowerArm
-	  *    - rightArm
-	  *       - rightLowerArm
-	  *    - leftLeg
-	  *       - rightLowerLeg
-	  *    - rightLeg
-	  *       - rightLowerLeg
+	  * - element (grupo raíz)
+  		- body (esfera grande)
+		- head (esfera pequeña)
+		- pico (cono)
+		- cresta (cilindros o semiesferas)
+		- ala izquierda (esfera aplanada)
+		- ala derecha (esfera aplanada)
+		- pata izquierda (cilindro)
+		- pata derecha (cilindro)
 	  *
 	  * Also set up the starting values for evolving parameters throughout
 	  * the game.
 	  *
 	  */
 	function init() {
-
+ //después de cambiar init hay que cambiar update.
 		// Build the character.
-		self.face = createBox(100, 100, 60, self.skinColor, 0, 0, 0);
-		self.hair = createBox(105, 20, 65, self.hairColor, 0, 50, 0);
-		self.head = createGroup(0, 260, -25);
-		self.head.add(self.face);
-		self.head.add(self.hair);
-
-		self.torso = createBox(150, 190, 40, self.shirtColor, 0, 100, 0);
-
-		self.leftLowerArm = createLimb(20, 120, 30, self.skinColor, 0, -170, 0);
-		self.leftArm = createLimb(30, 140, 40, self.skinColor, -100, 190, -10);
-		self.leftArm.add(self.leftLowerArm);
-
-		self.rightLowerArm = createLimb(
-			20, 120, 30, self.skinColor, 0, -170, 0);
-		self.rightArm = createLimb(30, 140, 40, self.skinColor, 100, 190, -10);
-		self.rightArm.add(self.rightLowerArm);
-
-		self.leftLowerLeg = createLimb(40, 200, 40, self.skinColor, 0, -200, 0);
-		self.leftLeg = createLimb(50, 170, 50, self.shortsColor, -50, -10, 30);
-		self.leftLeg.add(self.leftLowerLeg);
-
-		self.rightLowerLeg = createLimb(
-			40, 200, 40, self.skinColor, 0, -200, 0);
-		self.rightLeg = createLimb(50, 170, 50, self.shortsColor, 50, -10, 30);
-		self.rightLeg.add(self.rightLowerLeg);
-
 		self.element = createGroup(0, 0, -4000);
-		self.element.add(self.head);
-		self.element.add(self.torso);
-		self.element.add(self.leftArm);
-		self.element.add(self.rightArm);
-		self.element.add(self.leftLeg);
-		self.element.add(self.rightLeg);
+	const body = new THREE.Mesh(
+		new THREE.SphereGeometry(120, 32, 32),
+		new THREE.MeshPhongMaterial({ color: Colors.white, flatShading: true })
+	);
+	self.element.add(body);
+
+	const head = new THREE.Mesh(
+		new THREE.SphereGeometry(60, 32, 32),
+		new THREE.MeshPhongMaterial({ color: Colors.white, flatShading: true })
+	);
+	head.position.set(0, 250, 30);
+	self.element.add(head);
+
+for (let i = -1; i <= 1; i++) {
+	const cresta = new THREE.Mesh(
+		new THREE.SphereGeometry(32, 16, 16),
+		new THREE.MeshPhongMaterial({ color: Colors.red, flatShading: true })
+	);
+	cresta.position.set(i * 15, 295, 30);
+	self.element.add(cresta);
+}
+
+	const alaIzq = new THREE.Mesh(
+		new THREE.SphereGeometry(40, 16, 16),
+		new THREE.MeshPhongMaterial({ color: Colors.white, flatShading: true })
+	);
+	alaIzq.scale.set(1.2, 1, 0.5); // Aplana la esfera para que parezca ala
+	alaIzq.position.set(-90, 130, 0);
+	self.element.add(alaIzq);
+
+
+	const alaDer = alaIzq.clone();
+	alaDer.position.set(90, 130, 0);
+	self.element.add(alaDer);
+
+	const pataIzq = new THREE.Mesh(
+		new THREE.CylinderGeometry(10, 10, 60, 12),
+		new THREE.MeshPhongMaterial({ color: Colors.yellow, flatShading: true })
+	);
+	pataIzq.position.set(-30, 40, 0);
+	self.element.add(pataIzq);
+
+	const pataDer = pataIzq.clone();
+	pataDer.position.set(30, 40, 0);
+	self.element.add(pataDer);
 
 		// Initialize the player's changing parameters.
-		self.isJumping = false;
-		self.isSwitchingLeft = false;
-		self.isSwitchingRight = false;
-		self.currentLane = 0;
-		self.runningStartTime = new Date() / 1000;
-		self.pauseStartTime = new Date() / 1000;
-		self.stepFreq = 2;
-		self.queuedActions = [];
-
+	self.runningStartTime = new Date() / 1000;
+	self.pauseStartTime = new Date() / 1000;
+	self.jumpDuration = 0.6;
+	self.jumpHeight = 1500;
+	self.stepFreq = 2;
+	self.queuedActions = [];
+	self.isJumping = false;
+	self.isSwitchingLeft = false;
+	self.isSwitchingRight = false;
+	self.currentLane = 0;
 	}
 
 	function createLimb(dx, dy, dz, color, x, y, z) {
@@ -536,6 +543,7 @@ function Character() {
 				(1 / self.jumpDuration) * Math.PI * jumpClock) +
 				sinusoid(2 * self.stepFreq, 0, 20, 0,
 					self.jumpStartTime - self.runningStartTime);
+					
 			if (jumpClock > self.jumpDuration) {
 				self.isJumping = false;
 				self.runningStartTime += self.jumpDuration;
@@ -544,26 +552,6 @@ function Character() {
 			var runningClock = currentTime - self.runningStartTime;
 			self.element.position.y = sinusoid(
 				2 * self.stepFreq, 0, 20, 0, runningClock);
-			self.head.rotation.x = sinusoid(
-				2 * self.stepFreq, -10, -5, 0, runningClock) * deg2Rad;
-			self.torso.rotation.x = sinusoid(
-				2 * self.stepFreq, -10, -5, 180, runningClock) * deg2Rad;
-			self.leftArm.rotation.x = sinusoid(
-				self.stepFreq, -70, 50, 180, runningClock) * deg2Rad;
-			self.rightArm.rotation.x = sinusoid(
-				self.stepFreq, -70, 50, 0, runningClock) * deg2Rad;
-			self.leftLowerArm.rotation.x = sinusoid(
-				self.stepFreq, 70, 140, 180, runningClock) * deg2Rad;
-			self.rightLowerArm.rotation.x = sinusoid(
-				self.stepFreq, 70, 140, 0, runningClock) * deg2Rad;
-			self.leftLeg.rotation.x = sinusoid(
-				self.stepFreq, -20, 80, 0, runningClock) * deg2Rad;
-			self.rightLeg.rotation.x = sinusoid(
-				self.stepFreq, -20, 80, 180, runningClock) * deg2Rad;
-			self.leftLowerLeg.rotation.x = sinusoid(
-				self.stepFreq, -130, 5, 240, runningClock) * deg2Rad;
-			self.rightLowerLeg.rotation.x = sinusoid(
-				self.stepFreq, -130, 5, 60, runningClock) * deg2Rad;
 
 			// If the character is not jumping, it may be switching lanes.
 			if (self.isSwitchingLeft) {
@@ -635,7 +623,6 @@ function randInt(min, max) {
   *Aquí va la función que permitirá crear el huevo.
   */
 function Tree(x, y, z, s) { //Función EGG.
-console.log("🌱 Se creó un huevo en:", x, y, z, "con escala:", s);
 	// Explicit binding.
 	var self = this;
 
@@ -733,22 +720,26 @@ function createBrokenEgg(x, y, z, s, color){
         arr.push(new THREE.Vector2(px, py));
     }
 
-    var fragmento1 = new THREE.Mesh(new THREE.LatheGeometry(arr, 24), eggMaterial);
-    fragmento1.position.set(200, 0, 0);
-    group.add(fragmento1);
-    fragmento1.rotation.x = Math.PI / 2;
-    fragmento1.rotation.y = Math.PI / 2;
-    fragmento1.rotation.z = Math.PI / 2;
+	const cantidadDeFragmentos = 4; // O el número que quieras
+	const radio = 250; // Qué tan abierto es el arco (ajusta este valor)
+	const centroY = 50; // Altura base del arco (ajusta si lo quieres más arriba o abajo)
 
-    var fragmento2 = new THREE.Mesh(new THREE.LatheGeometry(arr, 24), eggMaterial);
-    fragmento2.position.set(-200, 20, 0);
-    group.add(fragmento2);
-    fragmento2.rotation.x = Math.PI / 2;
-    fragmento2.rotation.y = Math.PI / 2;
-    fragmento2.rotation.z = Math.PI / 2;
+for (let i = 0; i < cantidadDeFragmentos; i++) {
+    // Calcula el ángulo para cada fragmento, repartidos en un arco de 180°
+    const angulo = Math.PI * (i / (cantidadDeFragmentos - 1)); // De 0 a PI
+    const x = Math.cos(angulo) * radio;
+    const y = Math.sin(angulo) * radio + centroY;
+        let fragmento = new THREE.Mesh(new THREE.LatheGeometry(arr, 24), eggMaterial);
+        // Ejemplo de posiciones: distribuye los fragmentos en X
+        fragmento.position.set(x, y, 0);
+        fragmento.rotation.x = Math.PI / 2;
+        fragmento.rotation.y = Math.PI / 2;
+        fragmento.rotation.z = Math.PI / 2;
+        group.add(fragmento);
+	 }
+		return group;
+    }
 
-    return group;
-}
 
 // Para un huevo más alto, w= 15, más gordo h=16, más liso arr= 48
 
