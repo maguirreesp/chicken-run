@@ -1,51 +1,44 @@
 <html>
-	<head>
-		<title>Coding Chickens | Chicken Run</title>
-		<link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700" rel="stylesheet">
-		<script type="text/javascript" src="js/three.min.js"></script>
-		<script type="text/javascript" src="js/camera.js"></script>
-		<script type="text/javascript" src="js/game.js"></script>
-		<link href="style.css" rel="stylesheet">
-		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
-		<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
-		<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/SVGLoader.js"></script>
 
-	</head>
-	<body>
+<head>
+	<title>Coding Chickens | Chicken Run</title>
+	<link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700" rel="stylesheet">
+	<script type="text/javascript" src="js/three.min.js"></script>
+	<script type="text/javascript" src="js/camera.js"></script>
+	<script type="text/javascript" src="js/game.js"></script>
+	<link href="style.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/SVGLoader.js"></script>
+
+</head>
+
+<body>
+	<div style="background: white; height: 100px; display: flex; justify-content: space-between; align-items: center; padding: 10px; padding-left: 20px; padding-right: 40px;">
+		<div>
+			<img style="height: 45px" src="/images/logo-codingchickens.svg" alt="">
+		</div>
+		<div>
+			<img style="height: 70px" src="/images/chicken-run.svg" alt="">
+		</div>
+		<div>
+			<img style="height: 70px" src="/images/logo-huevos.svg" alt="">
+		</div>
+	</div>
+	<div style=" background: url('/images/background.jpg') no-repeat center center fixed;">	
 		<div class="panel">
-			<div class="game-title">
-				<div class="title">Chicken Run</div>
-				<div class="byline">por <a target="_blank" href="https://github.com/codingchickens/" style="color: ff0000">Coding Chickens</a></div>
-			</div>
-			<div class="instructions" style="display: flex; justify-content: center;">
-				<table id="controls">
-			  	<tr>
-			    	<td>Levanta los brazos:</td>
-			    	<td>Salta</td>
-			  	</tr>
-			  	<tr>
-			    	<td>Inclínate a la izquierda:</td>
-			    	<td>Cambio de carril a la izquierda</td>
-			  	</tr>
-			  	<tr>
-			    	<td>Inclínate a la derecha:</td>
-			    	<td>Cambio de carril a la derecha</td>
-			  	</tr>
-			</table>
-			</div>
-			<div class="stat">
+			<div class="stat"style="background: url('/images/score.svg') no-repeat center center; background-size: contain; height: 100px; padding: 20px;">
 				<label>Puntaje</label>
 				<p id="score">0</p>
 			</div>
-			<table id="ranks"></table>
-			<div class="animate-flicker" id="variable-content">Levanta los brazos para empezar</div>
 			<div class="camera-wrapper">
-        <canvas id="canvas"></canvas>
-      </div>
+				<canvas id="canvas"></canvas>
+			</div>
 		</div>
 		<div id="world">
-		</div>
+		</div>	
+	</div>
 
-		</div>
-	</body>
+</body>
+
 </html>

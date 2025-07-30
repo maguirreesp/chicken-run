@@ -9,25 +9,20 @@ html, body {
   height:100%;
 }
 
-html, body {
-    background: linear-gradient(#badbe4, #aaf7e1);
-}
 
 #world {
-  position: absolute;
-  width:75%;
-  height: 100%;
+  height: calc(100vh - 100px);
   right:0;
   overflow: hidden;
 
 }
 
 .panel {
-    position:absolute;
-    top:0;
+    position: absolute;
+    top:130;
     left:0;
     padding: 2em 3em;
-    width: 40%;
+    width: 30%;
     box-sizing: border-box;
 }
 
