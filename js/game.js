@@ -41,8 +41,8 @@ function startGame() {
 	paused = false;
 	audioElement.play()
 	character.onUnpause();
-	document.getElementById("variable-content").style.visibility = "hidden";
-	document.getElementById("controls").style.display = "none";
+	// document.getElementById("variable-content").style.visibility = "hidden";
+	// document.getElementById("controls").style.display = "none";
 
 }
 
@@ -105,7 +105,7 @@ function World() {
 		window.camera = camera;
 
 		// Set up resizing capabilities.
-		window.addEventListener('resize', handleWindowResize, false);
+		// window.addEventListener('resize', handleWindowResize, false);
 
 		// Initialize the lights.
 		light = new THREE.HemisphereLight(0xffffff, 0xffffff, 1);
@@ -186,15 +186,25 @@ function World() {
 		loop();
 
 	}
+	function createRowOfTrees(position, probability, minScale, maxScale) {
+		for (var lane = -1; lane < 2; lane++) {
+			var randomNumber = Math.random();
+			if (randomNumber < probability) {
+				var scale = 0.5; // O el tamaño fijo que prefieras
+				var tree = new Tree(lane * 800, 60, position, scale);
+				objects.push(tree);
+				scene.add(tree.mesh);
+			}
+		}
+	}
 	console.log("🌍 Objetos en la escena:", scene.children);
 	/**
 	  * The main animation loop.
 	  */
 	function loop() {
-
 		// Update the game.
-		if (!paused) {
-
+		if (!paused || true) {
+			console.log("LOOP")
 			// Add more trees and increase the difficulty.
 			if ((objects[objects.length - 1].mesh.position.z) % 3000 == 0) {
 				difficulty += 1;
@@ -260,10 +270,10 @@ function World() {
 				scene.remove(collidedTree.mesh);
 				// Crea los fragmentos en la misma posición y escala
 				var brokenEgg = createBrokenEgg(
-					collidedTree.mesh.position.x, 
-					collidedTree.mesh.position.y, 
-					collidedTree.mesh.position.z, 
-					collidedTree.scale, 
+					collidedTree.mesh.position.x,
+					collidedTree.mesh.position.y,
+					collidedTree.mesh.position.z,
+					collidedTree.scale,
 					collidedTree.eggMesh.material.color.getHex()
 				);
 				scene.add(brokenEgg);
@@ -275,13 +285,13 @@ function World() {
 				audioElement.pause();
 				paused = true;
 				// Reiniciar con tecla ↓ o con clic en el mensaje
-				variableContent = document.getElementById("variable-content");
+				// variableContent = document.getElementById("variable-content");
 
 				// Mostrar mensaje pequeño
-				if (variableContent) {
-					variableContent.style.visibility = "visible";
-					variableContent.innerHTML = "Click o ↓ para reiniciar";
-				}
+				// if (variableContent) {
+				// 	variableContent.style.visibility = "visible";
+				// 	variableContent.innerHTML = "Click o ↓ para reiniciar";
+				// }
 
 				// 🔁 Agrega solo una vez el listener global para click y tecla ↓
 				document.addEventListener('keydown', handleRestart, { once: true });
@@ -560,7 +570,7 @@ for (let i = -1; i <= 1; i++) {
 				(1 / self.jumpDuration) * Math.PI * jumpClock) +
 				sinusoid(2 * self.stepFreq, 0, 20, 0,
 					self.jumpStartTime - self.runningStartTime);
-					
+
 			if (jumpClock > self.jumpDuration) {
 				self.isJumping = false;
 				self.runningStartTime += self.jumpDuration;
@@ -647,13 +657,13 @@ function Tree(x, y, z, s) { //Función EGG.
 	this.mesh = new THREE.Object3D(); //Clase objeto 3D, base para un objeto.
   var color = Math.random() > 0.5 ?
   Colors.sand : Colors.white; //Función para aleatorizar el color del huevo.
-  
+
   var eggMaterial = new THREE.MeshPhongMaterial ({
 		color: color,
 		shininess: 30,
 		flatShading: true
 	});
-	
+
   var egg = waveCreateEgg(600, 400, eggMaterial); //Forma del huevo, con tamaño personalizado.
 	this.eggMesh = egg;
 	egg.position.y = 60; //Esto es para levantar al huevo sobre el eje y.
@@ -685,7 +695,7 @@ function Tree(x, y, z, s) { //Función EGG.
 }
 
 function waveCreateEgg(w, h, material) {
-	
+
 	const arr = [];
 
 	// girth (grosor)
