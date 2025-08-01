@@ -302,8 +302,7 @@ function World() {
 						document.location.reload(true);
 					}
 				}
-				document.addEventListener('keydown', handleRestart);
-
+				
 				const variableContent = document.getElementById("variable-content");
 				if (variableContent) {
 					variableContent.style.visibility = "visible";
