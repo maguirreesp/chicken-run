@@ -25,6 +25,7 @@ var Colors = {
 	brownEgg: 0xfce8c9,
 	grass: 0x88cc88,
 	red: 0xDC143C,
+	peachpuff: 0xffe4b5,
 };
 
 var deg2Rad = Math.PI / 180;
@@ -41,6 +42,7 @@ function startGame() {
 	character.onUnpause();
 	document.getElementById("variable-content").style.visibility = "hidden";
 	document.getElementById("controls").style.display = "none";
+
 }
 
 function resetGame() {
@@ -282,6 +284,7 @@ function World() {
 				variableContent.style.visibility = "visible";
 				variableContent.innerHTML =
 					"Game over! Presiona la flecha hacia abajo para reiniciar.";
+
 				var table = document.getElementById("ranks");
 				// var rankNames = ["Typical Engineer", "Couch Potato", "Weekend Jogger", "Daily Runner",
 				// 	"Local Prospect", "Regional Star", "National Champ", "Second Mo Farah"];
@@ -437,13 +440,13 @@ function Character() {
 		// Build the character.
 		self.element = createGroup(0, 0, -4000);
 	const body = new THREE.Mesh(
-		new THREE.SphereGeometry(120, 32, 32),
-		new THREE.MeshPhongMaterial({ color: Colors.white, flatShading: true })
+		new THREE.SphereGeometry(130, 32, 32),
+		new THREE.MeshPhongMaterial({ color: Colors.peachpuff, flatShading: true })
 	);
 	self.element.add(body);
 
 	const head = new THREE.Mesh(
-		new THREE.SphereGeometry(60, 32, 32),
+		new THREE.SphereGeometry(80, 32, 32),
 		new THREE.MeshPhongMaterial({ color: Colors.white, flatShading: true })
 	);
 	head.position.set(0, 250, 30);
@@ -451,15 +454,15 @@ function Character() {
 
 for (let i = -1; i <= 1; i++) {
 	const cresta = new THREE.Mesh(
-		new THREE.SphereGeometry(32, 16, 16),
+		new THREE.SphereGeometry(42, 16, 16),
 		new THREE.MeshPhongMaterial({ color: Colors.red, flatShading: true })
 	);
-	cresta.position.set(i * 15, 295, 30);
+	cresta.position.set(i * 10, 310, 30);
 	self.element.add(cresta);
 }
 
 	const alaIzq = new THREE.Mesh(
-		new THREE.SphereGeometry(40, 16, 16),
+		new THREE.SphereGeometry(50, 16, 16),
 		new THREE.MeshPhongMaterial({ color: Colors.white, flatShading: true })
 	);
 	alaIzq.scale.set(1.2, 1, 0.5); // Aplana la esfera para que parezca ala
@@ -628,10 +631,9 @@ function Tree(x, y, z, s) { //Función EGG.
 
 	// Este será el mesh 3D para el huevo. (Contenedor vacío)
 	this.mesh = new THREE.Object3D(); //Clase objeto 3D, base para un objeto.
-  var color = function randInt(min, max) {  //Función para aleatorizar el color del huevo.
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-var color = randInt(0, 0xffffff);
+  var color = Math.random() > 0.5 ?
+  Colors.sand : Colors.white; //Función para aleatorizar el color del huevo.
+  
   var eggMaterial = new THREE.MeshPhongMaterial ({
 		color: color,
 		shininess: 30,
