@@ -36,6 +36,7 @@ let character = null;
 let paused = true;
 let gameOver = false;
 
+
 function startGame() {
 	paused = false;
 	audioElement.play()
@@ -273,17 +274,30 @@ function World() {
 
 				audioElement.pause();
 				paused = true;
-				document.addEventListener(
-					'keydown',
-					function(e) {
-						if (e.keyCode == 40)
+				// Reiniciar con tecla ↓ o con clic en el mensaje
+				variableContent = document.getElementById("variable-content");
+
+				// Mostrar mensaje pequeño
+				if (variableContent) {
+					variableContent.style.visibility = "visible";
+					variableContent.innerHTML = "Click o ↓ para reiniciar";
+				}
+
+				// 🔁 Agrega solo una vez el listener global para click y tecla ↓
+				document.addEventListener('keydown', handleRestart, { once: true });
+				document.addEventListener('click', handleRestart, { once: true });
+
+				function handleRestart(e) {
+					if (e.keyCode == 40) {
 						document.location.reload(true);
 					}
-				);
-				var variableContent = document.getElementById("variable-content");
-				variableContent.style.visibility = "visible";
-				variableContent.innerHTML =
-					"Game over! Presiona la flecha hacia abajo para reiniciar.";
+				}
+				document.addEventListener('keydown', handleRestart);
+
+				const variableContent = document.getElementById("variable-content");
+				if (variableContent) {
+					variableContent.style.visibility = "visible";
+					variableContent.innerHTML = "Game over! Presiona la flecha hacia abajo para reiniciar.";
 
 				var table = document.getElementById("ranks");
 				// var rankNames = ["Typical Engineer", "Couch Potato", "Weekend Jogger", "Daily Runner",
@@ -486,16 +500,16 @@ for (let i = -1; i <= 1; i++) {
 	self.element.add(pataDer);
 
 		// Initialize the player's changing parameters.
-	self.runningStartTime = new Date() / 1000;
-	self.pauseStartTime = new Date() / 1000;
-	self.jumpDuration = 0.6;
-	self.jumpHeight = 1500;
-	self.stepFreq = 2;
-	self.queuedActions = [];
-	self.isJumping = false;
-	self.isSwitchingLeft = false;
-	self.isSwitchingRight = false;
-	self.currentLane = 0;
+		self.runningStartTime = new Date() / 1000;
+		self.pauseStartTime = new Date() / 1000;
+		self.jumpDuration = 0.6;
+		self.jumpHeight = 1500;
+		self.stepFreq = 2;
+		self.queuedActions = [];
+		self.isJumping = false;
+		self.isSwitchingLeft = false;
+		self.isSwitchingRight = false;
+		self.currentLane = 0;
 	}
 
 	function createLimb(dx, dy, dz, color, x, y, z) {
@@ -739,8 +753,9 @@ for (let i = 0; i < cantidadDeFragmentos; i++) {
         fragmento.rotation.z = Math.PI / 2;
         group.add(fragmento);
 	 }
-		return group;
-    }
+			return group;
+		}
+	}
 
 
 // Para un huevo más alto, w= 15, más gordo h=16, más liso arr= 48
@@ -842,7 +857,7 @@ async function predict() {
 
 function executeAction(action) {
 	if (gameOver) {
-		return;
+		return; // Stop further execution of the game loop
 	}
 
 	switch (action) {
