@@ -284,15 +284,6 @@ function World() {
 
 				audioElement.pause();
 				paused = true;
-				// Reiniciar con tecla ↓ o con clic en el mensaje
-				// variableContent = document.getElementById("variable-content");
-
-				// Mostrar mensaje pequeño
-				// if (variableContent) {
-				// 	variableContent.style.visibility = "visible";
-				// 	variableContent.innerHTML = "Click o ↓ para reiniciar";
-				// }
-
 				// 🔁 Agrega solo una vez el listener global para click y tecla ↓
 				document.addEventListener('keydown', handleRestart, { once: true });
 				document.addEventListener('click', handleRestart, { once: true });
@@ -302,7 +293,8 @@ function World() {
 						document.location.reload(true);
 					}
 				}
-				
+				document.addEventListener('keydown', handleRestart);
+
 				const variableContent = document.getElementById("variable-content");
 				if (variableContent) {
 					variableContent.style.visibility = "visible";
