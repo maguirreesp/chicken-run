@@ -30,7 +30,7 @@ var Colors = {
 
 var deg2Rad = Math.PI / 180;
 
-const audioElement = new Audio('https://storage.googleapis.com/flapping-enter.appspot.com/chill-song.mp3');
+const audioElement = new Audio('../chill-song.mp3');
 
 let character = null;
 let paused = true;
@@ -297,7 +297,7 @@ function Character() {
 
 	function init() {
 		self.element = createGroup(0, 0, -4000);
-		
+
 		const body = new THREE.Mesh(
 			new THREE.SphereGeometry(130, 32, 32),
 			new THREE.MeshPhongMaterial({ color: Colors.peachpuff, flatShading: true })
@@ -654,7 +654,7 @@ function drawPose(pose) {
 }
 
 async function start() {
-	const URL = "https://teachablemachine.withgoogle.com/models/f3vA4_8U8/";
+	const URL = "../model-data/";
 	const modelURL = URL + "model.json";
 	const metadataURL = URL + "metadata.json";
 	TMVariables.model = await tmPose.load(modelURL, metadataURL);
